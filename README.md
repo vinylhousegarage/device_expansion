@@ -12,11 +12,6 @@
     - **管理者**
       - 投稿者を招待する権限と、投稿の集計を管理する権限を持つユーザー
       - あらかじめ設定された「集計担当」
-  - **URL**
-    - **GitHubリポジトリ**
-      - [https://github.com/vinylhousegarage/device_expansion](https://github.com/vinylhousegarage/device_expansion)
-    - **Renderデプロイ**
-      - [https://device-expansion.onrender.com](https://device-expansion.onrender.com)
 
 ### 2. 機能要件
   - **投稿者機能**
@@ -71,18 +66,17 @@
       - GitHub（リモートリポジトリのホスティング）
       - GitHub Container Registry（Dockerイメージの保存とバージョン管理）
     - コンテナ化：Docker Compose（開発環境と本番環境を統一）
-    - ホスティング：Render（アプリケーションの稼働サーバー）
+    - ホスティング：Render（公開停止）
     - CI/CD：
       - GitHub Actions（テスト・ビルド）
         - テスト：Minitestを用いた単体・機能・統合テスト
         - ビルド：DockerイメージのビルドとGitHub Container Registryへのプッシュ
-      - Render（デプロイ）
+      - Render（公開時のデプロイ）
         - デプロイ：ビルド済みDockerイメージをRender APIを利用して自動トリガー
 
-  - **インフラ要件**
+  - **インフラ要件（公開時）**
     - サーバー構成：Puma, PostgreSQLサーバー
     - ネットワーク要件：RenderによるホスティングとDNS管理
-    - ドメイン：[https://device-expansion.onrender.com](https://device-expansion.onrender.com)
 
   - **開発環境**
     - OS：Windows 10
@@ -90,16 +84,14 @@
     - コンテナ開発環境：Docker Compose
     - バージョン管理の方法：
       - ブランチ戦略
-        - mainブランチと作業ブランチ（featureブランチやtestブランチなど）に分けて管理
+        - mainブランチと作業ブランチ（featブランチやtestブランチなど）に分けて管理
         - Pull Requestを通してmainブランチにマージ
         - 現在は個人開発であるため、コードレビューは任意で行うことが可能
       - コミットメッセージ規約
-        - Conventional Commits (feature, fix, testなどを使用)
+        - Conventional Commits (feat, fix, testなどを使用)
 
-### 5. 注意事項
-  - 本プロジェクトはデモ目的で提供されています。
-  - 実在する個人情報の入力はお控えください。
-  - 実際の使用において発生するいかなる損害や問題についても責任を負いかねます。
+### 5. 公開状況
+  - このWebアプリはポートフォリオとしての公開を停止しています。ソースコードは[https://github.com/vinylhousegarage/device_expansion](https://github.com/vinylhousegarage/device_expansion)で公開しています。
 
 ### 6. ライセンス
-  - このプロジェクトは [MIT License](public/LICENSE) のもとで公開されています。
+  - このプロジェクトのソースコードは [MIT License](public/LICENSE) のもとで公開されています。
